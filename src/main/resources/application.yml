@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: api-gateway-demo
+#  cloud:
+#    gateway:
+#      server:
+#        webflux:
+#          routes:
+#            - id: user-service
+#              uri: http://localhost:8082
+#              predicates:
+#                - Path=/api/v1/users/**
+#              filters:
+#                - name: CircuitBreaker
+#                  args:
+#                    name: userServiceCB
+#                    fallbackUri: forward:/fallback/user
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      userServiceCB:
+        sliding-window-size: 10  # Track last 10 calls
+        failure-rate-threshold: 50  # Trip if 5 failures out of 10
+        wait-duration-in-open-state: 10s # Wait 10s before testing recovery
+        permittedNumberOfCallsInHalfOpenState: 3 # Test with 3 calls
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, circuitbreakers, circuitbreakerevents
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
