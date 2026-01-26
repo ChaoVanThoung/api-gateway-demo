@@ -23,34 +23,7 @@ public class Route {
                         .uri("http://localhost:8082")
 
                 )
-                .route("ToDoList", r -> r
-                        .path("/auth/**")
-                        .filters(f -> f
-                                .rewritePath("/auth(?<segment>.*)", "/api/v1/auth${segment}")
-                                .tokenRelay())
-                        .uri("http://localhost:8082")
-                )
                 .build();
     }
-
-    // route for auth
-//    @Bean
-//    public RouteLocator authAnUserRoutes(RouteLocatorBuilder builder){
-//        return builder.routes()
-//                .route("ToDoList", r -> r
-//                        .path("/auth/**")
-//                        .filters(f -> f
-//                                .rewritePath("/auth(?<segment>.*)", "/api/v1/auth${segment}"))
-//                        .uri("http://localhost:8082")
-//                )
-//                // 2. PROTECTED ROUTES: Requires the JWT Access Token
-//                .route("ToDoList", r -> r
-//                        .path("/user/**")
-//                        .filters(f -> f
-//                                .rewritePath("/user(?<segment>.*)", "/api/v1/user${segment}")
-//                                .filter(new JwtAuthenticationFilter()) // Custom Filter to check the token
-//                        )
-//                        .uri("http://localhost:8082"))
-//                .build();
-//    }
+    
 }
